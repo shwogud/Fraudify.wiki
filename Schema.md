@@ -1,0 +1,91 @@
+# Database Schema
+
+## `users`
+| column name       | data type | details                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | integer   | not null, primary key     |
+| `username`        | string    | not null, indexed         |       
+| `email`           | string    | not null, indexed         |       
+| `password_digest` | string    | not null                  |
+| `session_token`   | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
++ index on `username, unique: true`
++ index on `session_token, unique: true`
+  
+## `albums`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `title`              | string    | not null                       |
+| `artist_id`          | integer   | not null, indexed, foreign key |
+| `release_year`       | integer   |                                |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ index on `artist_id`
+  
+## `artists`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `name`            | string    | not null                       |       
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
+## `songs`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `album_id`        | integer   | not null, indexed, foreign key |
+| `artist_id`       | integer   | not null, indexed, foreign key |
+| `title`           | string    | not null                       |     
+| `length`          | string    | not null                       |     
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ index on `album_id`
++ index on `artist_id`
+
+## `playlists`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `author_id`       | integer   | not null, indexed, foreign_key |
+| `title`           | string    | not null                       |     
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `author_id` references `users` 
++ index on `author_id`
+
+## `playlist_songs`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `song_id`         | integer   | not null, indexed, foreign_key |
+| `playlist_id`     | integer   | not null, indexed, foreign_key |
+| `title`           | string    | not null,                      |     
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `song_id` references `songs` 
++ `playlist_id` references `playlists` 
++ index on `song_id`
++ index on `playlist_id`
+
+
+## `follows`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `followed_id`     | integer   | not null, primary key          |
+| `follower_id`     | integer   | not null, primary key          |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `followed_id` references `songs` 
++ `follower_id` references `playlists` 
++ index on `song_id`
++ index on `playlist_id`
