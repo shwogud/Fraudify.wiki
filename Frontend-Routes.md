@@ -19,6 +19,19 @@ general
 + `/signup`
   + `SessionForm`
 
+feed page
++ `/feed`
+  + `Albums` (Front Page)
++ `/feed/playlists`
+  + `Playlists`
++ `/feed/artists`
+  + `Artists`
++ `/feed/songs`
+  + `Songs`
+
+
+
+
 + `/users/:userId`
     + `ProfileComponent` (prof image, info)
     + `PlaylistIndex` (filtered by user playlist)
